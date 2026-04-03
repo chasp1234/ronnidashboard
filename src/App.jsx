@@ -1,9 +1,18 @@
 import './App.css'
 import state from '../dashboard-state.json'
 
-function Card({ title, children }) {
+function StatPill({ label, value, tone = 'neutral' }) {
   return (
-    <section className="card">
+    <div className={`pill ${tone}`}>
+      <span>{label}</span>
+      <strong>{value}</strong>
+    </div>
+  )
+}
+
+function Panel({ title, children, compact = false }) {
+  return (
+    <section className={`panel ${compact ? 'compact' : ''}`}>
       <h2>{title}</h2>
       {children}
     </section>
@@ -13,8 +22,8 @@ function Card({ title, children }) {
 function Event({ level, title, text }) {
   return (
     <div className={`event ${level}`}>
-      <strong>{title}</strong>
-      <p>{text}</p>
+      <div className="eventTitle">{title}</div>
+      <div className="eventText">{text}</div>
     </div>
   )
 }
@@ -26,49 +35,71 @@ export default function App() {
     <main className="app">
       <header className="hero">
         <div>
-          <p className="eyebrow">Ronni Operational Dashboard</p>
-          <h1>Control room</h1>
-          <p className="sub">Non una vetrina. Un cruscotto per capire cosa sto facendo, quanto stiamo consumando e dove sta il prossimo cazzo di collo di bottiglia.</p>
+          <p className="eyebrow">RONNI / OPERATIONAL COCKPIT</p>
+          <h1>One glance. No bullshit.</h1>
+          <p className="sub">Stato vivo, consumo, scadenze, progetto attivo. Le cazzate decorative stanno in panchina. Qui comanda il segnale.</p>
+        </div>
+        <div className="heroPills">
+          <StatPill label="Agent" value={agent.status} tone="good" />
+          <StatPill label="5h" value={`${usage.codex5h.remaining}%`} />
+          <StatPill label="Week" value={`${usage.codexWeekly.remaining}%`} />
         </div>
       </header>
 
-      <div className="grid">
-        <Card title="Agent status">
-          <p><strong>Name:</strong> {agent.name}</p>
-          <p><strong>Status:</strong> {agent.status}</p>
-          <p><strong>Current task:</strong> {agent.currentTask}</p>
-          <p><strong>Last output:</strong> {agent.lastOutput}</p>
-          <div className="mini"><strong>Updated:</strong> {agent.updatedAt}</div>
-          {agent.blocker ? <div className="alert danger"><strong>Blocker:</strong> {agent.blocker}</div> : <div className="alert"><strong>Live:</strong> il motore è acceso e sta macinando davvero.</div>}
-        </Card>
-
-        <Card title="Codex usage">
-          <p><strong>5h window:</strong> {usage.codex5h.remaining}% left</p>
-          <p><strong>Weekly:</strong> {usage.codexWeekly.remaining}% left</p>
-          <blockquote>Alert previsti a 50%, 25%, 10%. E te lo dirò chiaro, non con frasi da centralinista lobotomizzato.</blockquote>
-        </Card>
-
-        <Card title="Token watch">
-          <p><strong>GitHub:</strong> {expiry.githubToken.status}</p>
-          <p><strong>Cloudflare:</strong> {expiry.cloudflareToken.status}</p>
-          <div className="mini">Le scadenze vere entrano qui appena fissiamo il layer di sync.</div>
-        </Card>
-
-        <Card title="Project pulse">
-          <p><strong>Current project:</strong> {project.name}</p>
-          <p><strong>Milestone:</strong> {project.milestone}</p>
-          <p><strong>Next move:</strong> {project.nextMove}</p>
-        </Card>
-      </div>
-
-      <section className="eventsPanel">
-        <h2>Event feed</h2>
-        <div className="eventsList">
-          {events.map((event, index) => (
-            <Event key={index} {...event} />
-          ))}
+      <section className="heroBand">
+        <div>
+          <div className="bandLabel">Current task</div>
+          <div className="bandValue">{agent.currentTask}</div>
+        </div>
+        <div>
+          <div className="bandLabel">Last output</div>
+          <div className="bandValue">{agent.lastOutput}</div>
+        </div>
+        <div>
+          <div className="bandLabel">Updated</div>
+          <div className="bandValue">{agent.updatedAt}</div>
         </div>
       </section>
+
+      <div className="layout">
+        <div className="mainCol">
+          <Panel title="Event feed">
+            <div className="eventList">
+              {events.map((event, index) => <Event key={index} {...event} />)}
+            </div>
+          </Panel>
+
+          <Panel title="Project pulse">
+            <div className="stack">
+              <div><span className="muted">Project</span><strong>{project.name}</strong></div>
+              <div><span className="muted">Milestone</span><strong>{project.milestone}</strong></div>
+              <div><span className="muted">Next move</span><strong>{project.nextMove}</strong></div>
+            </div>
+          </Panel>
+        </div>
+
+        <aside className="sideCol">
+          <Panel title="Codex watch" compact>
+            <div className="meterWrap">
+              <div className="meterLabel"><span>5h window</span><strong>{usage.codex5h.remaining}%</strong></div>
+              <div className="meter"><div className="fill" style={{ width: `${usage.codex5h.remaining}%` }} /></div>
+            </div>
+            <div className="meterWrap">
+              <div className="meterLabel"><span>Weekly</span><strong>{usage.codexWeekly.remaining}%</strong></div>
+              <div className="meter"><div className="fill alt" style={{ width: `${usage.codexWeekly.remaining}%` }} /></div>
+            </div>
+            <p className="tiny">Alert veri a 50% / 25% / 10%, scritti chiari e non da centralino sedato.</p>
+          </Panel>
+
+          <Panel title="Token watch" compact>
+            <div className="stack tight">
+              <div><span className="muted">GitHub</span><strong>{expiry.githubToken.status}</strong></div>
+              <div><span className="muted">Cloudflare</span><strong>{expiry.cloudflareToken.status}</strong></div>
+            </div>
+            <p className="tiny">Le scadenze entrano qui appena le leghiamo al sync vero.</p>
+          </Panel>
+        </aside>
+      </div>
     </main>
   )
 }
