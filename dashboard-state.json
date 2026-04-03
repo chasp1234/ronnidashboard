@@ -1,40 +1,41 @@
 {
-  "agent": {
-    "name": "Ronni",
-    "status": "running",
-    "currentTask": "Refining dashboard into a tighter, more powerful cockpit",
-    "lastOutput": "Dashboard wired to structured state and redeployed",
-    "blocker": null,
-    "updatedAt": "2026-04-03T21:38:00Z"
+  "agente": {
+    "nome": "Ronni",
+    "statoGenerale": "Attivo",
+    "statoAttuale": "Ti sta rispondendo in chat",
+    "taskLungo": "Nessun task lungo in corso",
+    "ultimoOutput": "Dashboard rifinita e ridistribuita su Cloudflare Pages",
+    "blocco": null,
+    "aggiornatoAlle": "2026-04-03T21:40:00Z"
   },
-  "usage": {
-    "codex5h": { "remaining": 96, "thresholds": [50,25,10] },
-    "codexWeekly": { "remaining": 87, "thresholds": [50,25,10] }
+  "uso": {
+    "codex5h": { "rimanente": 96, "soglie": [50,25,10], "nota": "Ultimo dato rilevato, non ancora live" },
+    "codexSettimanale": { "rimanente": 87, "soglie": [50,25,10], "nota": "Ultimo dato rilevato, non ancora live" }
   },
-  "expiry": {
-    "githubToken": { "status": "active", "expiry": null },
-    "cloudflareToken": { "status": "active", "expiry": null }
+  "scadenze": {
+    "githubToken": { "stato": "attivo", "scadenza": null },
+    "cloudflareToken": { "stato": "attivo", "scadenza": null }
   },
-  "project": {
-    "name": "agent-dashboard",
-    "milestone": "Operational cockpit v2",
-    "nextMove": "Tighten UI, shrink noise, improve event communication"
+  "progetto": {
+    "nome": "agent-dashboard",
+    "milestone": "Cockpit operativo v2",
+    "prossimaMossa": "Separare stato agente, stato attuale e dati live"
   },
-  "events": [
+  "eventi": [
     {
-      "level": "success",
-      "title": "GitHub connected",
-      "text": "Repo push succeeded on chasp1234/ronnidashboard"
+      "livello": "success",
+      "titolo": "GitHub collegata",
+      "testo": "Push riuscita sulla repo chasp1234/ronnidashboard"
     },
     {
-      "level": "success",
-      "title": "Dashboard live",
-      "text": "Cloudflare Pages deploy updated with structured state"
+      "livello": "success",
+      "titolo": "Dashboard online",
+      "testo": "Nuova versione pubblicata su Cloudflare Pages"
     },
     {
-      "level": "info",
-      "title": "Next phase",
-      "text": "UI cleanup, stronger hierarchy, better alerts, less noise"
+      "livello": "info",
+      "titolo": "Stato attuale",
+      "testo": "In questo momento ti sto rispondendo, non sto macinando un task lungo in background"
     }
   ]
 }
