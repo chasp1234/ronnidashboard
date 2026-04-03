@@ -14,33 +14,15 @@ body {
 * { box-sizing: border-box; }
 
 .app {
-  max-width: 1200px;
+  max-width: 1240px;
   margin: 0 auto;
   padding: 32px;
 }
 
-.hero {
-  margin-bottom: 24px;
-}
-
-.eyebrow {
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  color: #8b8bd1;
-  font-size: 12px;
-  margin: 0 0 8px;
-}
-
-h1 {
-  margin: 0 0 8px;
-  font-size: 48px;
-}
-
-.sub {
-  margin: 0;
-  color: #b6b6c9;
-  max-width: 760px;
-}
+.hero { margin-bottom: 24px; }
+.eyebrow { text-transform: uppercase; letter-spacing: 0.15em; color: #8b8bd1; font-size: 12px; margin: 0 0 8px; }
+h1 { margin: 0 0 8px; font-size: 48px; }
+.sub { margin: 0; color: #b6b6c9; max-width: 860px; line-height: 1.5; }
 
 .grid {
   display: grid;
@@ -56,21 +38,9 @@ h1 {
   backdrop-filter: blur(8px);
 }
 
-.card h2 {
-  margin-top: 0;
-  font-size: 18px;
-}
-
-.card p {
-  margin: 10px 0;
-  color: #e8e8f0;
-}
-
-.mini {
-  margin-top: 12px;
-  color: #9f9fb2;
-  font-size: 14px;
-}
+.card h2, .eventsPanel h2 { margin-top: 0; font-size: 18px; }
+.card p { margin: 10px 0; color: #e8e8f0; line-height: 1.5; }
+.mini { margin-top: 12px; color: #9f9fb2; font-size: 14px; }
 
 .alert {
   margin-top: 14px;
@@ -81,9 +51,41 @@ h1 {
   color: #efe9ff;
 }
 
+.alert.danger {
+  border-left-color: #ef4444;
+  background: rgba(239, 68, 68, 0.12);
+}
+
 blockquote {
   margin: 14px 0 0;
   padding-left: 14px;
   border-left: 3px solid rgba(255,255,255,0.2);
   color: #c9c9d8;
+  line-height: 1.5;
 }
+
+.eventsPanel {
+  margin-top: 22px;
+  background: rgba(255,255,255,0.035);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 18px;
+  padding: 20px;
+}
+
+.eventsList {
+  display: grid;
+  gap: 12px;
+}
+
+.event {
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.event p { margin: 6px 0 0; color: #d4d4e0; }
+.event.success { border-left: 4px solid #22c55e; }
+.event.info { border-left: 4px solid #3b82f6; }
+.event.warning { border-left: 4px solid #f59e0b; }
+.event.danger { border-left: 4px solid #ef4444; }

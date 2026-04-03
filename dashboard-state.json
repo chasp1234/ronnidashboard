@@ -1,0 +1,35 @@
+{
+  "agent": {
+    "name": "Ronni",
+    "status": "running",
+    "currentTask": "Turning dashboard shell into a real operational cockpit",
+    "lastOutput": "GitHub repo connected and Cloudflare Pages deploy created",
+    "blocker": null,
+    "updatedAt": "2026-04-03T21:28:00Z"
+  },
+  "usage": {
+    "codex5h": { "remaining": 96, "thresholds": [50,25,10] },
+    "codexWeekly": { "remaining": 87, "thresholds": [50,25,10] }
+  },
+  "expiry": {
+    "githubToken": { "status": "active", "expiry": null },
+    "cloudflareToken": { "status": "active", "expiry": null }
+  },
+  "project": {
+    "name": "agent-dashboard",
+    "milestone": "Live dashboard v1 with real state wiring",
+    "nextMove": "Wire dashboard UI to structured state and redeploy"
+  },
+  "events": [
+    {
+      "level": "success",
+      "title": "GitHub connected",
+      "text": "Repo push succeeded on chasp1234/ronnidashboard"
+    },
+    {
+      "level": "info",
+      "title": "Dashboard live shell",
+      "text": "Cloudflare Pages deploy exists, but dashboard still needs real state wiring"
+    }
+  ]
+}
